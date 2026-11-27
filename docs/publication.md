@@ -1,17 +1,11 @@
-# Publication preparation
+# GitHub publication
 
-Target: `thtsleepyguy/BugHunter-X`, MIT license, initial version 0.1.0.
+Public repository: [thtsleepyguy/BugHunter-X](https://github.com/thtsleepyguy/BugHunter-X).
 
-On 2026-11-27, the connected GitHub repository API returned 404 for the proposed name and repository search returned no visible match. A separate GitHub API sign-in check confirmed the account `thtsleepyguy`. A missing visible repository is evidence the name appears unused, not a reservation or trademark check; only creation confirms availability.
+Published on 2026-11-28 under `thtsleepyguy`, with the MIT license and initial package version 0.1.0. The repository name was confirmed available by successful creation. No upstream implementation is included; see [NOTICE.md](../NOTICE.md).
 
-Status: prepared locally; no GitHub repository has been created and no code has been pushed. The request to prepare publication is complete without publishing. No upstream implementation is included; see [NOTICE.md](../NOTICE.md).
+The preferred local checkout is `D:\AI-Projects\BugHunter-X`. Its origin is `https://github.com/thtsleepyguy/BugHunter-X.git`, and the published branch is `main`.
 
-From the preferred local checkout, publication can be completed with GitHub CLI after signing in as `thtsleepyguy`:
+[GitHub Actions](https://github.com/thtsleepyguy/BugHunter-X/actions) runs the Windows, Ubuntu and macOS test matrix for Python 3.10, 3.12 and 3.13. Consult the actual run for current results. Local validation and agent-runtime limitations are documented in [validation.md](validation.md).
 
-```console
-gh auth status
-gh repo create thtsleepyguy/BugHunter-X --public
-git push -u origin main
-```
-
-The local origin is already set to `https://github.com/thtsleepyguy/BugHunter-X.git`. Recheck repository availability before creation. These are the next steps, not a claim that publication or hosted CI has run. The local machine did not have `gh` on PATH during preparation.
+This publication makes the source repository public. It does not publish the Python package to PyPI or claim interactive-agent compatibility testing.
