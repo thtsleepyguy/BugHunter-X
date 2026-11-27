@@ -29,3 +29,15 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/bhx-project"
           sh installers/install.sh "$RUNNER_TEMP/bhx-project" codex antigravity claude opencode
+      - name: One-command PowerShell installer (network payload)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/bhx-bootstrap-network" | Out-Null
+          ./install.ps1 -Project "$env:RUNNER_TEMP/bhx-bootstrap-network" -Agent all
+      - name: One-command Unix installer (network payload)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/bhx-bootstrap-network"
+          sh install.sh --project "$RUNNER_TEMP/bhx-bootstrap-network" --agent all

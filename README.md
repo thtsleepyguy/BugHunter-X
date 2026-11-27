@@ -1,81 +1,82 @@
+![BugHunter-X. Security review inside your coding agent. Artwork in Wajdan Ali's black, warm white and red portfolio palette.](docs/assets/bughunter-x-hero.png)
+
 # BugHunter-X
 
-One defensive audit toolkit. Shared skills for multiple coding agents.
+Defensive security review for **Codex, Antigravity, Claude Code and OpenCode**.
 
-BugHunter-X 0.1.0 combines a dependency-free Python CLI with four reusable skills: source review, dependency assessment, remediation and reporting. It is an experimental MVP for authorized local repositories.
+[![Tests](https://github.com/thtsleepyguy/BugHunter-X/actions/workflows/tests.yml/badge.svg)](https://github.com/thtsleepyguy/BugHunter-X/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-E32222)](LICENSE)
 
-## What works
+Four shared skills for source review, dependency assessment, remediation and reporting. Use your existing coding agent. No extra paid API is required by the toolkit.
 
-- Explicit, expiring local scope before any scan.
-- Python AST checks for dynamic code execution, pickle deserialization and literal `shell=True`, including common import aliases.
-- JavaScript/TypeScript heuristic candidates for eval and innerHTML assignment; embedded credential candidates with source values omitted.
-- Simple pinned requirements.txt and npm lockfile v2/v3 inventory; optional exact-version matching against a supplied offline advisory snapshot.
-- JSON and Markdown reports, stable candidate IDs, CWE, remediation guidance and coverage gaps.
-- Project-scoped Codex and Antigravity adapters first, plus Claude Code and OpenCode skills.
-- Windows PowerShell and Unix shell installers with collision protection and dry-run support in the Python installer.
+## Just ask your AI to install it
 
-No paid API is required by the toolkit. Your coding agent's normal access and usage limits still apply. The CLI itself does not call an LLM, access the network or execute audited code.
+Open your project in your coding agent and paste:
 
-## Run from a checkout
-
-Requires Python 3.10+. Replace `python` with your Python executable (`python3` on many Unix systems).
-
-```console
-python -m bughunter_x --help
-python -m unittest discover -s tests -v
+```text
+Install BugHunter-X from https://github.com/thtsleepyguy/BugHunter-X into my current project. Follow INSTALL.md, choose the adapter for the agent I'm using, preserve existing files, and verify the four skills were installed. Do not start a security review yet.
 ```
 
-Optional installation into your own virtual environment: `python -m pip install .`. This adds the `bughunter-x` command. Do not install dependencies from the audited project to run this toolkit.
+Your agent reads the [installation guide for agents](INSTALL.md), installs the right skill files and checks the result. It needs GitHub/web access and permission to write to your project. If either is unavailable, use the command below or the [manual guide](docs/getting-started.md). This is a plain-language request, not a special slash command.
 
-## Install skills in an existing project
+## Prefer one command?
 
-Run from this toolkit's checkout. These commands copy only namespaced skill files; they do not install Python packages or alter global agent settings.
+Run it **inside the project you want to review**. The default installs the shared Codex + Antigravity skills. No Git, Python or administrator access is needed for this skill installation.
+
+### Windows PowerShell
 
 ```powershell
-./installers/install.ps1 -Project 'D:\Projects\MyApp' -Agent codex,antigravity
-# Add -Python 'D:\Path\To\python.exe' when needed; preview with -DryRun.
+irm https://raw.githubusercontent.com/thtsleepyguy/BugHunter-X/main/install.ps1 | iex
 ```
 
-If Windows blocks local scripts, use the Python installer command below, or run the reviewed script in a process with `powershell -NoProfile -ExecutionPolicy Bypass -File ./installers/install.ps1 -Project 'D:\Projects\MyApp'`. This does not change the machine's execution policy.
+### macOS / Linux
 
 ```sh
-sh installers/install.sh /path/to/my-app codex antigravity
-# Set PYTHON=/path/to/python3 if required.
+curl -fsSL https://raw.githubusercontent.com/thtsleepyguy/BugHunter-X/main/install.sh | sh
 ```
 
-All supported adapters, with an optional preview:
+The Unix command needs the usual `curl` and `sha256sum` or `shasum` utilities. The scripts download four files from a pinned revision, verify SHA-256 checksums and preserve existing content. They install skills only; the [Python scanner](docs/cli.md) is optional. You can [read the PowerShell script](install.ps1) or [shell script](install.sh) first.
 
-```console
-python -m bughunter_x install --project /absolute/project --agent codex --agent antigravity --agent claude --agent opencode --dry-run
-```
+For Claude Code, OpenCode, all adapters, preview mode or a different folder, see [installation options](docs/getting-started.md#installation-options).
 
-Remove `--dry-run` to install. Existing identical files are left alone; conflicting content fails before writing. Updates require reviewing and moving aside the old owned skill files. To uninstall, remove only the four `bhx-*` folders installed in the adapter's skill directory; Codex and Antigravity share them. See [verified formats and runtime limitations](docs/compatibility.md).
+## From installation to your first review
 
-## Authorize and scan
+1. **Open your project.** Start your coding agent in the repository you own or are authorized to review.
+2. **Install.** Paste the AI request above, or run the command for your operating system.
+3. **Check.** Restart the agent session if needed. Ask it to list the four `bhx-*` skills and their installed paths. Installed files and runtime discovery are separate checks.
+4. **Set the scope.** Ask: “Use bhx-source-review. Help me define the authorized files and exclusions before starting a local static review.” Agree separately before running project code or making fixes.
 
-Copy [the scope example](examples/scope.example.json) to a private local file **outside the audited root**. Fill in the actual absolute root, authorizing party, purpose, future timezone-aware expiry and exclusions. Set `authorized` to `true` only when you have permission. Patterns match root-relative POSIX paths using Python fnmatch: `*` can span directories; exclusions win. Vendor, environment, Git and agent configuration directories are always pruned. Files over 1 MB, binary and non-UTF-8 files are skipped and reported; skipped vendor directories are implicit exclusions. The scope attests authorization, it cannot verify ownership.
+Need more detail? Follow the [step-by-step guide](docs/getting-started.md).
 
-```console
-python -m bughunter_x scan --scope /private/scope.local.json --format markdown --output /private/security-review.md
-python -m bughunter_x scan --scope /private/scope.local.json --advisories /private/advisories.json --fail-on high
-```
+## The four skills
 
-Report destinations must be outside the audited root and must not already exist. Standard output is used if `--output` is omitted. Exit codes: `0` completed below the chosen threshold, `1` candidates met `--fail-on`, `2` invalid scope/input or operational error. Zero matches does not mean secure; always inspect coverage gaps.
+| Skill | What it does |
+| --- | --- |
+| `bhx-source-review` | Traces trust boundaries and checks security-sensitive code paths. |
+| `bhx-dependencies` | Inventories dependencies and separates advisory evidence from exploitability. |
+| `bhx-remediation` | Guides agreed fixes and focused regression tests. |
+| `bhx-report` | Produces redacted, evidence-based reports with explicit coverage gaps. |
 
-## Dependency checks
+The optional offline CLI adds Python and JavaScript/TypeScript heuristic checks, credential candidates, dependency inventory and exact-version advisory matching. Findings start as **needs-review**, not confirmed vulnerabilities. [CLI reference and limitations →](docs/cli.md)
 
-Without `--advisories`, only inventory is performed and the report says advisory checking was not run. The [synthetic snapshot example](examples/advisories.example.json) documents schema version 1: advisory ID, ecosystem (`PyPI` or `npm`), normalized package name, exact version and remediation. PyPI names use lowercase with runs of `-_.` converted to `-`. No version ranges, resolution, markers, requirements includes, package.json-only projects or live advisory lookup are supported. Supply independently verified evidence and record its source and freshness in the final review. Snapshot matching is not an exploitability verdict.
+## Agent locations
 
-## Review and remediation
+| Agent | Project skill directory |
+| --- | --- |
+| Codex / Antigravity | `.agents/skills/` — one shared copy |
+| Claude Code | `.claude/skills/` |
+| OpenCode | `.opencode/skills/` |
 
-Ask your agent to use `bhx-source-review`, `bhx-dependencies`, `bhx-remediation` or `bhx-report`. The skills require evidence, trust-boundary analysis and honest validation status. They do not grant authority to execute tests or edit source: agree that scope separately. Remediation is agent-guided; there is no automatic patching engine.
+Formats are [checked against official documentation](docs/compatibility.md). Interactive agent behavior still needs verification in the user's own session. Skills are instructions, not a sandbox.
 
-Heuristic findings are `needs-review`. The scanner has no taint analysis, framework model, full secret detection, CVSS engine or proof of exploitability. Python alias handling is intentionally limited and can be confused by shadowing; JS checks can match comments or miss equivalent code. Use a stable local snapshot and OS isolation; path checks are not a sandbox. See [SECURITY.md](SECURITY.md).
+## Project artwork
 
-## Validation and publication
+[![Install with a prompt. Black, warm white and red poster listing Codex, Antigravity, Claude Code and OpenCode.](docs/assets/bughunter-x-prompt-poster.png)](docs/assets/bughunter-x-prompt-poster.png)
 
-See [actual validation results](docs/validation.md) and [publication status](docs/publication.md). CI defines Windows, Ubuntu and macOS tests on Python 3.10, 3.12 and 3.13; a workflow file alone is not evidence those jobs ran. Interactive agent behavior remains unverified.
+The posters follow [Wajdan Ali's portfolio](https://wajdanali.vercel.app/). [Artwork files and design notes →](docs/assets/README.md)
 
-## License and inspiration
+## Validation, license and attribution
 
-[MIT](LICENSE). Independently implemented with inspiration from [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter); see [attribution](NOTICE.md). This project does not copy its offensive automation.
+[Actual test results](docs/validation.md) · [GitHub Actions](https://github.com/thtsleepyguy/BugHunter-X/actions) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
+[MIT license](LICENSE). Independently implemented with inspiration from [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter). [Upstream attribution](NOTICE.md). No upstream source, skill text or offensive automation was copied.

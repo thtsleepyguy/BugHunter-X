@@ -1,5 +1,15 @@
 # Actual validation results
 
+## Easier installation update — 2026-11-28
+
+- Windows / Python 3.12.10: 42 tests ran, 38 passed, 4 skipped, no failures. This includes integration tests of the root PowerShell installer and the POSIX installer through Git Bash. The four skips are symlink-creation tests denied by Windows (WinError 1314).
+- Both root installers downloaded the real pinned skill payload from GitHub, verified its checksums and installed all 12 adapter files in separate temporary projects.
+- Integration tests cover default-current-folder setup, one/all adapters, paths with spaces and brackets, repeat installation, preview mode, edited-file preservation, invalid agents, invalid parent paths and tampered content. Link rejection is tested on systems that allow fixture symlinks.
+- The original published MVP passed [all nine Windows/Linux/macOS CI jobs](https://github.com/thtsleepyguy/BugHunter-X/actions/runs/46055110051). The updated workflow also runs live payload downloads; consult [Actions](https://github.com/thtsleepyguy/BugHunter-X/actions) for the new run's actual outcome.
+- The plain-language installation route is documented for agents in INSTALL.md. File installation has been exercised; no independent end-to-end interactive-agent installation or skill-discovery evaluation has been performed.
+
+## Initial MVP validation — 2026-11-27
+
 Checked on Windows with Python 3.12.10 on 2026-11-27.
 
 | Check | Observed result |
