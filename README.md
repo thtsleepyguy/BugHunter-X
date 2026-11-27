@@ -14,7 +14,10 @@ Four shared skills for source review, dependency assessment, remediation and rep
 Open your project in your coding agent and paste:
 
 ```text
-Install BugHunter-X from https://github.com/thtsleepyguy/BugHunter-X into my current project. Follow INSTALL.md, choose the adapter for the agent I'm using, preserve existing files, and verify the four skills were installed. Do not start a security review yet.
+Install BugHunter-X into this project for the agent I'm using:
+https://github.com/thtsleepyguy/BugHunter-X
+Follow INSTALL.md, preserve existing files and verify the four skills.
+Install only; don't start a review yet.
 ```
 
 Your agent reads the [installation guide for agents](INSTALL.md), installs the right skill files and checks the result. It needs GitHub/web access and permission to write to your project. If either is unavailable, use the command below or the [manual guide](docs/getting-started.md). This is a plain-language request, not a special slash command.

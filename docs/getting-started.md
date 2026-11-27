@@ -8,7 +8,10 @@ You can install BugHunter-X by asking your AI, or by pasting a single command. T
 2. Send this message:
 
    ```text
-   Install BugHunter-X from https://github.com/thtsleepyguy/BugHunter-X into my current project. Follow INSTALL.md, choose the adapter for the agent I'm using, preserve existing files, and verify the four skills were installed. Do not start a security review yet.
+   Install BugHunter-X into this project for the agent I'm using:
+   https://github.com/thtsleepyguy/BugHunter-X
+   Follow INSTALL.md, preserve existing files and verify the four skills.
+   Install only; don't start a review yet.
    ```
 
 3. Your agent reads the repository's installation instructions and installs the adapter. Allow project file access if your environment requires it.
@@ -113,7 +116,10 @@ Ask your agent: **“List the installed BugHunter-X skills and their paths. Tell
 Send:
 
 ```text
-Use bhx-source-review. Help me define the authorized local root, excluded files, purpose and expiry before reviewing. Start with static code review. Agree with me separately before executing project code or making changes.
+Use bhx-source-review. Help me define the authorized local root,
+excluded files, purpose and expiry before reviewing.
+Start with static code review. Agree with me separately before
+executing project code or making changes.
 ```
 
 The other skills are `bhx-dependencies`, `bhx-remediation` and `bhx-report`. You can request them by name in normal language. Some agents also expose skills as slash commands; see your own agent's current skill menu.
