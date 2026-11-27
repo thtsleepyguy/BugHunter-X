@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bughunter-x"
+version = "0.1.0"
+description = "Scoped, local defensive security review for coding agents"
+requires-python = ">=3.10"
+license = "MIT"
+readme = "README.md"
+authors = [{name = "thtsleepyguy"}]
+dependencies = []
+
+[project.scripts]
+bughunter-x = "bughunter_x.cli:main"
+
+[tool.setuptools.package-data]
+bughunter_x = ["skills/*/SKILL.md"]
+
+[tool.setuptools.packages.find]
+include = ["bughunter_x*"]

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "tool": "BugHunter-X",
+  "version": "0.1.0",
+  "generated_at": "2026-11-27T18:53:45.555765+00:00",
+  "scope": {
+    "schema_version": 1,
+    "authorized": true,
+    "authorized_by": "BugHunter-X fixture owner",
+    "purpose": "Local synthetic MVP smoke test",
+    "root": "/example/authorized-project",
+    "expires": "2026-11-27T19:53:45.446549+00:00",
+    "include": [
+      "*"
+    ],
+    "exclude": []
+  },
+  "files_checked": 2,
+  "findings": [
+    {
+      "id": "ab7bd856295b34fa",
+      "rule": "PY-SHELL",
+      "path": "app.py",
+      "line": 2,
+      "title": "Shell execution candidate",
+      "cwe": "CWE-78",
+      "severity": "medium",
+      "confidence": "medium",
+      "status": "needs-review",
+      "evidence": "Static pattern at the indicated location; source text omitted to prevent secret disclosure.",
+      "remediation": "Use an argument list with shell=False; trace attacker-controlled arguments."
+    },
+    {
+      "id": "7fe1ed1d68312bba",
+      "rule": "SECRET-CANDIDATE",
+      "path": "app.py",
+      "line": 3,
+      "title": "Potential embedded credential (redacted)",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "confidence": "medium",
+      "status": "needs-review",
+      "evidence": "Static pattern at the indicated location; source text omitted to prevent secret disclosure.",
+      "remediation": "Verify privately; revoke real exposed credentials and load replacements from a secret manager."
+    },
+    {
+      "id": "868811bcaea95f09",
+      "rule": "DEP-EXACT-MATCH",
+      "path": "requirements.txt",
+      "line": 1,
+      "title": "Dependency matches supplied advisory",
+      "cwe": "CWE-1395",
+      "severity": "high",
+      "confidence": "medium",
+      "status": "needs-review",
+      "evidence": "Static pattern at the indicated location; source text omitted to prevent secret disclosure.",
+      "remediation": "Synthetic demonstration only; replace with independently verified advisory evidence.",
+      "advisory_id": "TEST-ONLY-NOT-A-REAL-ADVISORY",
+      "dependency": {
+        "ecosystem": "PyPI",
+        "name": "example-package",
+        "version": "0.0.0",
+        "path": "requirements.txt",
+        "line": 1
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ecosystem": "PyPI",
+      "name": "example-package",
+      "version": "0.0.0",
+      "path": "requirements.txt",
+      "line": 1
+    }
+  ],
+  "advisory_status": "exact-version snapshot checked; freshness/completeness not verified",
+  "skipped_or_incomplete": [],
+  "limitations": "Heuristic candidates, not confirmed vulnerabilities. No data-flow analysis or live advisory lookup. No project code was executed."
+}

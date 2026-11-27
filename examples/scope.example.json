@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "authorized": false,
+  "authorized_by": "Replace with the authorizing owner or team",
+  "purpose": "Local static security review only",
+  "root": "REPLACE_WITH_ABSOLUTE_AUTHORIZED_DIRECTORY",
+  "expires": "REPLACE_WITH_FUTURE_ISO8601_TIMESTAMP_WITH_TIMEZONE",
+  "include": ["*"],
+  "exclude": ["private/*", "reports/*"]
+}
